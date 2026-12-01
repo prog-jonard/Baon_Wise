@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/jamiladelapena/Documents/BaonWise/wwwroot/css/baonwise.css",
+      "PackagePath": "staticwebassets/css/baonwise.css"
+    },
+    {
+      "Id": "/Users/jamiladelapena/Documents/BaonWise/wwwroot/js/baonwise.js",
+      "PackagePath": "staticwebassets/js/baonwise.js"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.BaonWise.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.BaonWise.props",
+      "PackagePath": "build\\BaonWise.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.BaonWise.props",
+      "PackagePath": "buildMultiTargeting\\BaonWise.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.BaonWise.props",
+      "PackagePath": "buildTransitive\\BaonWise.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

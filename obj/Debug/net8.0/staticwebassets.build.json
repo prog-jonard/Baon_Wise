@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "Hash": "m8ShGbP8jYnFxS+hfVRfzkhM2OU8WpomUE+xSUPqV/Q=",
+  "Source": "BaonWise",
+  "BasePath": "_content/BaonWise",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "BaonWise/wwwroot",
+      "Source": "BaonWise",
+      "ContentRoot": "/Users/jamiladelapena/Documents/BaonWise/wwwroot/",
+      "BasePath": "_content/BaonWise",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "/Users/jamiladelapena/Documents/BaonWise/wwwroot/css/baonwise.css",
+      "SourceId": "BaonWise",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/jamiladelapena/Documents/BaonWise/wwwroot/",
+      "BasePath": "_content/BaonWise",
+      "RelativePath": "css/baonwise.css",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/css/baonwise.css"
+    },
+    {
+      "Identity": "/Users/jamiladelapena/Documents/BaonWise/wwwroot/js/baonwise.js",
+      "SourceId": "BaonWise",
+      "SourceType": "Discovered",
+      "ContentRoot": "/Users/jamiladelapena/Documents/BaonWise/wwwroot/",
+      "BasePath": "_content/BaonWise",
+      "RelativePath": "js/baonwise.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot/js/baonwise.js"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+@{
+    var activeNav = ViewData["ActiveNav"]?.ToString() ?? "Dashboard";
+    var breadcrumb = ViewData["Breadcrumb"]?.ToString() ?? "Dashboard";
+    var pageTitle = ViewData["Title"]?.ToString() ?? breadcrumb;
+}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle — BaonWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/baonwise.css" asp-append-version="true" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <div class="bw-app-shell">
+        <!-- Mobile Sidebar Backdrop -->
+        <div class="bw-sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <!-- Fixed Desktop Sidebar (~240px) -->
+        <aside class="bw-sidebar" id="appSidebar" aria-label="Primary Navigation">
+            <div class="bw-sidebar-top">
+                <a class="bw-brand" asp-controller="Home" asp-action="Index">
+                    <div class="bw-brand-mark">
+                        @await Html.PartialAsync("_Icon", "wallet")
+                    </div>
+                    <div class="bw-brand-text">
+                        <span class="bw-brand-name">BaonWise</span>
+                        <span class="bw-brand-tagline">Spend wisely. Make every peso count.</span>
+                    </div>
+                </a>
+
+                <nav class="bw-nav">
+                    <a class="bw-nav-link @(activeNav == "Dashboard" ? "is-active" : "")" asp-controller="Home" asp-action="Index">
+                        @await Html.PartialAsync("_Icon", "layout-dashboard")
+                        <span>Dashboard</span>
+                    </a>
+                    <a class="bw-nav-link @(activeNav == "WeeklyBudget" ? "is-active" : "")" asp-controller="Home" asp-action="WeeklyBudget">
+                        @await Html.PartialAsync("_Icon", "calendar-range")
+                        <span>Weekly Budget</span>
+                    </a>
+                    <a class="bw-nav-link @(activeNav == "Transactions" ? "is-active" : "")" asp-controller="Home" asp-action="Transactions">
+                        @await Html.PartialAsync("_Icon", "arrow-left-right")
+                        <span>Transactions</span>
+                    </a>
+                    <a class="bw-nav-link @(activeNav == "BudgetsGoals" ? "is-active" : "")" asp-controller="Home" asp-action="BudgetsGoals">
+                        @await Html.PartialAsync("_Icon", "target")
+                        <span>Budgets &amp; Goals</span>
+                    </a>
+                    <a class="bw-nav-link @(activeNav == "Analytics" ? "is-active" : "")" asp-controller="Home" asp-action="Analytics">
+                        @await Html.PartialAsync("_Icon", "bar-chart-3")
+                        <span>Analytics</span>
+                    </a>
+                    <a class="bw-nav-link @(activeNav == "Settings" ? "is-active" : "")" asp-controller="Home" asp-action="Settings">
+                        @await Html.PartialAsync("_Icon", "settings")
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <!-- Student Profile Section at Bottom of Sidebar -->
+            <div class="bw-sidebar-footer">
+               <div class="bw-student-card">
+    <div class="bw-avatar">J</div>
+    <div class="bw-student-meta">
+        <div class="bw-student-name">J</div>
+    </div>
+</div>
+                <div class="bw-auth-quicklinks">
+                    <a asp-controller="Home" asp-action="Login" class="bw-sidebar-sublink">
+                        @await Html.PartialAsync("_Icon", "log-in")
+                        <span>Log In</span>
+                    </a>
+                    <span class="bw-dot-sep">•</span>
+                    <a asp-controller="Home" asp-action="Register" class="bw-sidebar-sublink">
+                        <span>Register</span>
+                    </a>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="bw-main-wrapper">
+            <!-- Top Navigation Bar -->
+            <header class="bw-topbar">
+                <div class="bw-topbar-left">
+                    <button type="button" class="bw-mobile-menu-btn" id="mobileMenuToggleBtn" aria-label="Open menu">
+                        @await Html.PartialAsync("_Icon", "menu")
+                    </button>
+                    <nav class="bw-breadcrumb" aria-label="Breadcrumb">
+                        <a asp-controller="Home" asp-action="Index" class="bw-breadcrumb-root">BaonWise</a>
+                        <span class="bw-breadcrumb-sep" aria-hidden="true">
+                            @await Html.PartialAsync("_Icon", "chevron-right")
+                        </span>
+                        <span class="bw-breadcrumb-current">@breadcrumb</span>
+                    </nav>
+                </div>
+
+                <div class="bw-topbar-right">
+                    <!-- Currency Selector -->
+                    <div class="bw-currency-control">
+                        <label for="globalCurrencySelect" class="sr-only">Currency</label>
+                        <select id="globalCurrencySelect" class="bw-select-pill" aria-label="Select Currency">
+                            <option value="PHP" data-symbol="₱" data-rate="1" selected>PHP (₱)</option>
+                            <option value="USD" data-symbol="$" data-rate="0.018">USD ($)</option>
+                            <option value="EUR" data-symbol="€" data-rate="0.016">EUR (€)</option>
+                            <option value="JPY" data-symbol="¥" data-rate="2.65">JPY (¥)</option>
+                            <option value="SGD" data-symbol="S$" data-rate="0.024">SGD (S$)</option>
+                        </select>
+                    </div>
+
+                    <!-- Dark / Light Mode Toggle -->
+                    <button type="button" class="bw-theme-toggle" id="themeToggleBtn" aria-label="Toggle dark and light mode" title="Toggle Dark/Light Mode">
+                        <span class="bw-theme-icon-sun">
+                            @await Html.PartialAsync("_Icon", "sun")
+                        </span>
+                        <span class="bw-theme-icon-moon">
+                            @await Html.PartialAsync("_Icon", "moon")
+                        </span>
+                    </button>
+
+                    <!-- Student Profile Pill -->
+                    <a asp-controller="Home" asp-action="Settings" class="bw-profile-pill" title="Student Profile & Settings">
+                        <span class="bw-profile-avatar">J</span>
+                        <span class="bw-profile-info">
+                            <span class="bw-profile-name">Jamila/span>
+                            <span class="bw-profile-role">Student Account</span>
+                        </span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <main class="bw-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    @await Html.PartialAsync("_AddTransactionModal")
+
+    <!-- Toast Notification Container -->
+    <div id="bwToastContainer" class="bw-toast-container" aria-live="polite"></div>
+
+    <script src="~/js/baonwise.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
