@@ -1,18 +1,19 @@
-@* Shared Add Transaction Modal Partial (Client-side instant state + ready for ASP.NET Core POST endpoint) *@
+@* Shared Add / Edit Transaction Modal Partial *@
 <div class="bw-modal-backdrop" id="addTxModalBackdrop" aria-hidden="true">
     <div class="bw-modal-card" role="dialog" aria-modal="true" aria-labelledby="addTxModalTitle">
         <div class="bw-modal-header">
             <div>
                 <h3 id="addTxModalTitle">Add Transaction</h3>
-                <p class="bw-muted-sm">Log a daily expense, baon, or allowance top-up.</p>
+                <p class="bw-muted-sm" id="addTxModalSubtitle">Log a daily expense, baon, or allowance top-up.</p>
             </div>
             <button type="button" class="bw-icon-btn" id="closeAddTxModalBtn" aria-label="Close modal">
                 <span aria-hidden="true">&times;</span>
             </button>
         </div>
 
-        <form id="addTransactionForm" asp-controller="Home" asp-action="AddTransaction" method="post">
+        <form id="addTransactionForm" asp-controller="Home" asp-action="AddTransaction" method="post" novalidate>
             @Html.AntiForgeryToken()
+            <input type="hidden" id="txEditIdInput" value="" />
 
             <div class="bw-type-toggle" role="radiogroup" aria-label="Transaction Type">
                 <label class="bw-type-option">
@@ -28,6 +29,7 @@
             <div class="bw-form-group">
                 <label for="txDescriptionInput">Description</label>
                 <input type="text" id="txDescriptionInput" name="Description" class="bw-input" placeholder="e.g. Campus Lunch, Jeepney Fare, Weekly Baon" required maxlength="120" />
+                <span class="bw-field-error" id="txDescriptionError" role="alert"></span>
             </div>
 
             <div class="bw-form-row">
@@ -37,19 +39,12 @@
                         <span class="bw-input-prefix js-currency-symbol">₱</span>
                         <input type="number" id="txAmountInput" name="Amount" class="bw-input has-prefix" placeholder="0.00" min="0.01" step="0.01" required />
                     </div>
+                    <span class="bw-field-error" id="txAmountError" role="alert"></span>
                 </div>
 
                 <div class="bw-form-group">
                     <label for="txCategorySelect">Category</label>
-                    <select id="txCategorySelect" name="Category" class="bw-input" required>
-                        <option value="Food & Baon">Food &amp; Baon</option>
-                        <option value="Transportation">Transportation</option>
-                        <option value="School Supplies">School Supplies</option>
-                        <option value="Snacks & Coffee">Snacks &amp; Coffee</option>
-                        <option value="Utilities & Load">Utilities &amp; Load</option>
-                        <option value="Housing & Dorm">Housing &amp; Dorm</option>
-                        <option value="Personal & Org">Personal &amp; Org</option>
-                    </select>
+                    <select id="txCategorySelect" name="Category" class="bw-input" required></select>
                 </div>
             </div>
 
@@ -57,6 +52,7 @@
                 <div class="bw-form-group">
                     <label for="txDateInput">Date</label>
                     <input type="date" id="txDateInput" name="Date" class="bw-input" value="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                    <span class="bw-field-error" id="txDateError" role="alert"></span>
                 </div>
 
                 <div class="bw-form-group">
@@ -69,7 +65,7 @@
                 <button type="button" class="bw-btn bw-btn-ghost" id="cancelAddTxBtn">Cancel</button>
                 <button type="submit" class="bw-btn bw-btn-primary" id="submitAddTxBtn">
                     @await Html.PartialAsync("_Icon", "plus")
-                    <span>Save Transaction</span>
+                    <span id="submitAddTxLabel">Save Transaction</span>
                 </button>
             </div>
         </form>

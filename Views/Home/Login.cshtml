@@ -1,0 +1,51 @@
+@{
+    Layout = "_AuthLayout";
+    ViewData["Title"] = "Log In";
+}
+
+<div class="bw-auth-card">
+    <div class="bw-auth-card-head">
+        <h2 class="bw-auth-title">Welcome back</h2>
+        <p class="bw-muted-sm">Sign in to open your BaonWise.</p>
+    </div>
+
+    <form id="bwLoginForm" class="bw-auth-form" novalidate>
+        <div class="bw-form-group">
+            <label for="loginEmail">Email address</label>
+            <input type="email" id="loginEmail" class="bw-input" placeholder="you@university.edu.ph" autocomplete="email" required />
+            <span class="bw-field-error" id="loginEmailError" role="alert"></span>
+        </div>
+
+        <div class="bw-form-group">
+            <div class="bw-label-row">
+                <label for="loginPassword">Password</label>
+            </div>
+            <div class="bw-input-action-wrap">
+                <input type="password" id="loginPassword" class="bw-input has-action" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="bw-input-action-btn js-toggle-password" data-target="loginPassword" aria-label="Show password">
+                    @await Html.PartialAsync("_Icon", "eye")
+                </button>
+            </div>
+            <span class="bw-field-error" id="loginPasswordError" role="alert"></span>
+        </div>
+
+        <div class="bw-auth-options">
+            <label class="bw-checkbox-label">
+                <input type="checkbox" id="loginRememberMe" />
+                <span>Remember  preference on this browser</span>
+            </label>
+        </div>
+
+        <button type="submit" class="bw-btn bw-btn-primary bw-btn-block">Log In</button>
+    </form>
+
+    <div class="bw-auth-footer">
+        <p class="bw-muted-sm">
+            New to BaonWise?
+            <a asp-controller="Home" asp-action="Register" class="bw-text-link">Create an Account</a>
+        </p>
+        <p class="bw-muted-xs" style="margin-top: 0.5rem;">
+            Or <button type="button" class="bw-link-btn" id="continueDefaultBtn">continue to workspace (J)</button>
+        </p>
+    </div>
+</div>

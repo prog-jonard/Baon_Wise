@@ -1,0 +1,91 @@
+@{
+    var pageTitle = ViewData["Title"]?.ToString() ?? "Account";
+}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle — BaonWise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/baonwise.css" asp-append-version="true" />
+</head>
+<body class="bw-auth-body" data-page="Auth">
+    <div class="bw-auth-shell">
+        <!-- Warm Espresso Brown Branding Panel -->
+        <aside class="bw-auth-brand-panel" aria-label="BaonWise Introduction">
+            <div class="bw-auth-brand-top">
+                <a asp-controller="Home" asp-action="Index" class="bw-brand" aria-label="Return to BaonWise Home">
+                    @* Reserved clean area for future official BaonWise logo *@
+                    <div class="bw-brand-logo-slot" aria-hidden="true"></div>
+                    <div class="bw-brand-text">
+                        <span class="bw-brand-name">BaonWise</span>
+                        <span class="bw-brand-tagline">Student budgeting &amp; baon tracker</span>
+                    </div>
+                </a>
+            </div>
+
+            <div class="bw-auth-brand-center">
+                <span class="bw-auth-kicker">Personal &amp; Student Budgeting</span>
+                <h1 class="bw-auth-hero-title">Make every peso count.</h1>
+                <p class="bw-auth-hero-copy">
+                    Plan your allowance or income, track daily expenses, set category limits, and build steady savings habits—without the clutter.
+                </p>
+
+                <!-- Subtle finance-inspired decorative illustration -->
+                <div class="bw-auth-illustration" aria-hidden="true">
+                    <div class="bw-illus-card bw-illus-card--main">
+                        <div class="bw-illus-row">
+                            <span class="bw-illus-dot"></span>
+                            <span class="bw-illus-line bw-illus-line--short"></span>
+                        </div>
+                        <div class="bw-illus-bars">
+                            <span style="height: 42%;"></span>
+                            <span style="height: 68%;"></span>
+                            <span style="height: 55%;"></span>
+                            <span style="height: 84%;"></span>
+                            <span style="height: 62%;"></span>
+                        </div>
+                        <div class="bw-illus-progress">
+                            <span style="width: 64%;"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bw-auth-brand-foot">
+                <p>Spend wisely. Make every peso count.</p>
+            </div>
+        </aside>
+
+        <!-- Soft Cream Form Area -->
+        <main class="bw-auth-form-panel">
+            <div class="bw-auth-form-topbar">
+                <a asp-controller="Home" asp-action="Index" class="bw-btn bw-btn-ghost bw-btn-sm">
+                    @await Html.PartialAsync("_Icon", "chevron-left")
+                    <span>Back to Home</span>
+                </a>
+                <button type="button" class="bw-icon-circle-btn" id="themeToggleBtn" aria-label="Toggle light or dark mode" title="Toggle theme">
+                    <span class="bw-theme-icon-sun">
+                        @await Html.PartialAsync("_Icon", "sun")
+                    </span>
+                    <span class="bw-theme-icon-moon">
+                        @await Html.PartialAsync("_Icon", "moon")
+                    </span>
+                </button>
+            </div>
+
+            <div class="bw-auth-form-container">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <div id="bwToastContainer" class="bw-toast-container" aria-live="polite"></div>
+
+    <script src="~/js/baonwise.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
