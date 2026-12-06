@@ -18,10 +18,9 @@ public class HomeController : Controller
 
     public IActionResult Index()
     {
-        ViewData["ActiveNav"] = "Dashboard";
-        ViewData["Breadcrumb"] = "Dashboard";
-        var model = _financeService.GetDashboardViewModel();
-        return View(model);
+        ViewData["ActiveNav"] = "Home";
+        ViewData["Breadcrumb"] = "Home";
+        return View(_financeService.GetDashboardViewModel());
     }
 
     [HttpPost]
@@ -30,7 +29,7 @@ public class HomeController : Controller
     {
         if (!ModelState.IsValid)
         {
-            return BadRequest(new { success = false, message = "Please complete all required fields." });
+            return BadRequest(new { success = false, message = "Please complete all required fields with valid values." });
         }
 
         var created = _financeService.AddTransaction(input);
@@ -47,49 +46,49 @@ public class HomeController : Controller
     {
         ViewData["ActiveNav"] = "WeeklyBudget";
         ViewData["Breadcrumb"] = "Weekly Budget";
-        return View("ModulePreview", _financeService.GetModulePreview("WeeklyBudget"));
+        return View(_financeService.GetDashboardViewModel());
     }
 
     public IActionResult Transactions()
     {
         ViewData["ActiveNav"] = "Transactions";
         ViewData["Breadcrumb"] = "Transactions";
-        return View("ModulePreview", _financeService.GetModulePreview("Transactions"));
+        return View(_financeService.GetDashboardViewModel());
     }
 
     public IActionResult BudgetsGoals()
     {
         ViewData["ActiveNav"] = "BudgetsGoals";
         ViewData["Breadcrumb"] = "Budgets & Goals";
-        return View("ModulePreview", _financeService.GetModulePreview("BudgetsGoals"));
+        return View(_financeService.GetDashboardViewModel());
     }
 
     public IActionResult Analytics()
     {
         ViewData["ActiveNav"] = "Analytics";
         ViewData["Breadcrumb"] = "Analytics";
-        return View("ModulePreview", _financeService.GetModulePreview("Analytics"));
+        return View(_financeService.GetDashboardViewModel());
     }
 
     public IActionResult Settings()
     {
         ViewData["ActiveNav"] = "Settings";
         ViewData["Breadcrumb"] = "Settings";
-        return View("ModulePreview", _financeService.GetModulePreview("Settings"));
+        return View(_financeService.GetDashboardViewModel());
     }
 
     public IActionResult Login()
     {
         ViewData["ActiveNav"] = "Login";
         ViewData["Breadcrumb"] = "Log In";
-        return View("AuthPreview", _financeService.GetModulePreview("Login"));
+        return View();
     }
 
     public IActionResult Register()
     {
         ViewData["ActiveNav"] = "Register";
-        ViewData["Breadcrumb"] = "Register";
-        return View("AuthPreview", _financeService.GetModulePreview("Register"));
+        ViewData["Breadcrumb"] = "Create Account";
+        return View();
     }
 
     [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

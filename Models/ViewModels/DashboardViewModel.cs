@@ -12,6 +12,7 @@ public class DashboardViewModel
     public decimal WeeklySpent { get; set; }
     public decimal WeeklyRemainingBalance => WeeklyAllowance - WeeklySpent;
     public int DaysLeftInWeek { get; set; }
+    public List<int> SchoolDays { get; set; } = new() { 1, 2, 3, 4, 5 };
     public decimal MonthlyIncome { get; set; }
     public decimal MonthlyExpenses { get; set; }
     public int MonthlyIncomeCount { get; set; }
@@ -29,8 +30,9 @@ public class DashboardViewModel
     public NetCashFlowSummaryViewModel NetCashFlow { get; set; } = new();
     public List<DailySpendingPoint> DailySpendingTrajectory { get; set; } = new();
 
-    // Row 5: Recent 5 Transactions
+    // Row 5: Recent 5 Transactions + Full Ledger for client-side modules
     public List<TransactionItemViewModel> RecentTransactions { get; set; } = new();
+    public List<TransactionItemViewModel> AllTransactions { get; set; } = new();
 
     // Modal form binding
     public AddTransactionInputModel NewTransaction { get; set; } = new();
@@ -38,10 +40,18 @@ public class DashboardViewModel
 
 public class StudentProfileViewModel
 {
-    public string FullName { get; set; } = "Jamila";
-    public string FirstName { get; set; } = "Jamila";
-    public string Email { get; set; } = "jamila@student.edu.ph";
-    public string ProgramAndYear { get; set; } = "BS Computer Science • 2nd Year";
+    public string FullName { get; set; } = "J";
+    public string FirstName { get; set; } = "J";
+    public string Email { get; set; } = "user@baonwise.demo";
+    public string MobileNumber { get; set; } = string.Empty;
+    public string AccountType { get; set; } = "Student";
+    public string School { get; set; } = "State University";
+    public string Course { get; set; } = "BS Computer Science";
+    public string YearLevel { get; set; } = "2nd Year";
+    public string Occupation { get; set; } = string.Empty;
+    public string IncomeSource { get; set; } = "Allowance";
+    public string IncomeFrequency { get; set; } = "weekly";
+    public string ProgramAndYear { get; set; } = "Student";
     public string AvatarInitials { get; set; } = "J";
 }
 
@@ -55,9 +65,17 @@ public class SpendingGuidanceViewModel
 {
     public decimal SafeDailyLimit { get; set; }
     public decimal SpentToday { get; set; }
+    public decimal RemainingToday { get; set; }
+    public int RemainingDays { get; set; }
     public string StatusBadge { get; set; } = "On Pace";
     public string Headline { get; set; } = string.Empty;
     public string TipMessage { get; set; } = string.Empty;
+}
+
+public class DailyAdviceViewModel
+{
+    public string Tag { get; set; } = "Smart Habit";
+    public string Message { get; set; } = string.Empty;
 }
 
 public class MonthlyBudgetLimitViewModel
@@ -66,7 +84,7 @@ public class MonthlyBudgetLimitViewModel
     public decimal SpentAmount { get; set; }
     public decimal RemainingAmount => LimitAmount - SpentAmount;
     public int PercentUsed => LimitAmount > 0 ? (int)Math.Round((SpentAmount / LimitAmount) * 100m) : 0;
-    public string StatusLabel { get; set; } = "On Track";
+    public string StatusLabel { get; set; } = "Healthy";
     public string StatusTone { get; set; } = "success"; // success | warning | danger
 }
 
@@ -133,9 +151,6 @@ public class AddTransactionInputModel
     public string? Notes { get; set; }
 }
 
-/// <summary>
-/// Shared ViewModel for Phase 2 preview pages using the unified BaonWise layout.
-/// </summary>
 public class ModulePreviewViewModel
 {
     public StudentProfileViewModel Student { get; set; } = new();

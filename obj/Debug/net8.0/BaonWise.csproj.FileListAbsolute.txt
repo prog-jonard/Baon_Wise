@@ -26,3 +26,4 @@
 /Users/jamiladelapena/Documents/BaonWise/obj/Debug/net8.0/BaonWise.pdb
 /Users/jamiladelapena/Documents/BaonWise/obj/Debug/net8.0/BaonWise.genruntimeconfig.cache
 /Users/jamiladelapena/Documents/BaonWise/obj/Debug/net8.0/ref/BaonWise.dll
+/Users/jamiladelapena/Documents/BaonWise/obj/Debug/net8.0/BaonWise.sourcelink.json

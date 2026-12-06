@@ -3,7 +3,7 @@ using BaonWise.Models.ViewModels;
 namespace BaonWise.Services;
 
 /// <summary>
-/// Realistic student Philippine Peso mock data service for BaonWise Phase 1.
+/// Philippine Peso sample data service for BaonWise demonstration mode.
 /// </summary>
 public class MockFinanceService : IMockFinanceService
 {
@@ -11,6 +11,7 @@ public class MockFinanceService : IMockFinanceService
     private readonly StudentProfileViewModel _student;
     private readonly decimal _weeklyAllowance = 2500m;
     private readonly decimal _monthlyBudgetLimit = 10000m;
+    private readonly List<int> _schoolDays = new() { 1, 2, 3, 4, 5 }; // Mon-Fri
 
     public MockFinanceService()
     {
@@ -18,7 +19,10 @@ public class MockFinanceService : IMockFinanceService
         {
             FullName = "J",
             FirstName = "J",
-            Email = "jamila@student.edu.ph",
+            Email = "student@baonwise.ph",
+            School = "State University",
+            Course = "BS Computer Science",
+            YearLevel = "2nd Year",
             ProgramAndYear = "BS Computer Science • 2nd Year",
             AvatarInitials = "J"
         };
@@ -28,15 +32,15 @@ public class MockFinanceService : IMockFinanceService
         {
             new() { Id = "tx-101", Description = "Lunch & Bottled Water", Category = "Food & Baon", CategoryIcon = "utensils", Date = today, Type = "expense", Amount = 115m, Notes = "Campus meal" },
             new() { Id = "tx-102", Description = "Jeepney & LRT Commute Pass", Category = "Transportation", CategoryIcon = "bus", Date = today, Type = "expense", Amount = 78m, Notes = "Roundtrip campus commute" },
-            new() { Id = "tx-103", Description = "Weekly Allowance Transfer", Category = "Allowance", CategoryIcon = "wallet", Date = today.AddDays(-1), Type = "income", Amount = 2500m, Notes = "Parents weekly baon" },
+            new() { Id = "tx-103", Description = "Weekly Allowance Transfer", Category = "Allowance", CategoryIcon = "wallet", Date = today.AddDays(-1), Type = "income", Amount = 2500m, Notes = "Weekly baon" },
             new() { Id = "tx-104", Description = "Thesis Printing & Binding", Category = "School Supplies", CategoryIcon = "book-open", Date = today.AddDays(-2), Type = "expense", Amount = 240m, Notes = "Chapter 1-3 draft" },
-            new() { Id = "tx-105", Description = "Iced Matcha Study Session", Category = "Snacks & Coffee", CategoryIcon = "coffee", Date = today.AddDays(-3), Type = "expense", Amount = 145m, Notes = "Group review" },
+            new() { Id = "tx-105", Description = "Iced Coffee Study Session", Category = "Snacks & Coffee", CategoryIcon = "coffee", Date = today.AddDays(-3), Type = "expense", Amount = 145m, Notes = "Group review" },
             new() { Id = "tx-106", Description = "Mobile Data Load Promo", Category = "Utilities & Load", CategoryIcon = "smartphone", Date = today.AddDays(-5), Type = "expense", Amount = 299m, Notes = "Monthly student plan" },
             new() { Id = "tx-107", Description = "Peer Math Tutoring Stipend", Category = "Side Hustle", CategoryIcon = "laptop", Date = today.AddDays(-6), Type = "income", Amount = 1500m, Notes = "2-hour review session" },
             new() { Id = "tx-108", Description = "Dormitory Monthly Share", Category = "Housing & Dorm", CategoryIcon = "home", Date = today.AddDays(-8), Type = "expense", Amount = 3500m, Notes = "Shared dorm rent" },
             new() { Id = "tx-109", Description = "Monthly Allowance Deposit", Category = "Allowance", CategoryIcon = "wallet", Date = today.AddDays(-12), Type = "income", Amount = 7500m, Notes = "Main monthly baon" },
-            new() { Id = "tx-110", Description = "Weekly Grocery & Pantry Stock", Category = "Food & Baon", CategoryIcon = "shopping-bag", Date = today.AddDays(-10), Type = "expense", Amount = 980m, Notes = "Breakfast & snacks" },
-            new() { Id = "tx-111", Description = "Campus Org Shirt & Dues", Category = "Personal & Org", CategoryIcon = "shirt", Date = today.AddDays(-14), Type = "expense", Amount = 450m, Notes = "IT Society fee" }
+            new() { Id = "tx-110", Description = "Weekly Grocery & Pantry Stock", Category = "Food & Baon", CategoryIcon = "utensils", Date = today.AddDays(-10), Type = "expense", Amount = 980m, Notes = "Breakfast & snacks" },
+            new() { Id = "tx-111", Description = "Campus Org Shirt & Dues", Category = "Personal & Org", CategoryIcon = "receipt", Date = today.AddDays(-14), Type = "expense", Amount = 450m, Notes = "IT Society fee" }
         };
     }
 
@@ -79,16 +83,20 @@ public class MockFinanceService : IMockFinanceService
         var today = DateTime.Today;
         var monthStart = new DateTime(today.Year, today.Month, 1);
         var weekStart = today.AddDays(-((int)today.DayOfWeek == 0 ? 6 : (int)today.DayOfWeek - 1));
-        var daysLeftInWeek = Math.Max(1, 7 - (int)(today - weekStart).TotalDays);
+        var weekEnd = weekStart.AddDays(6);
 
-        var monthlyTxs = _transactions.Where(t => t.Date >= monthStart || t.Date >= today.AddDays(-25)).ToList();
+        var remainingSchoolDays = Enumerable.Range(0, 7)
+            .Select(offset => weekStart.AddDays(offset))
+            .Count(d => d >= today && _schoolDays.Contains((int)d.DayOfWeek));
+
+        var monthlyTxs = _transactions.Where(t => t.Date >= monthStart && t.Date <= today).ToList();
         var monthlyIncome = monthlyTxs.Where(t => t.Type == "income").Sum(t => t.Amount);
         var monthlyExpenses = monthlyTxs.Where(t => t.Type == "expense").Sum(t => t.Amount);
         var monthlyIncomeCount = monthlyTxs.Count(t => t.Type == "income");
         var monthlyExpenseCount = monthlyTxs.Count(t => t.Type == "expense");
 
         var weeklyExpenses = _transactions
-            .Where(t => t.Type == "expense" && t.Date >= weekStart)
+            .Where(t => t.Type == "expense" && t.Date.Date >= weekStart && t.Date.Date <= weekEnd)
             .Sum(t => t.Amount);
 
         var spentToday = _transactions
@@ -96,23 +104,22 @@ public class MockFinanceService : IMockFinanceService
             .Sum(t => t.Amount);
 
         var weeklyRemaining = _weeklyAllowance - weeklyExpenses;
-        var safeDailyLimit = Math.Max(0m, Math.Round(weeklyRemaining / daysLeftInWeek, 2));
+        var isSchoolDayToday = _schoolDays.Contains((int)today.DayOfWeek);
+        var guidance = FinanceGuidanceCalculator.CalculateDailyGuidance(
+            _weeklyAllowance,
+            weeklyExpenses,
+            spentToday,
+            0m,
+            remainingSchoolDays,
+            isSchoolDayToday,
+            _student.AccountType,
+            _student.IncomeFrequency);
 
-        var guidanceStatus = spentToday <= safeDailyLimit ? "On Pace" : "Watch Spend";
-        var guidanceHeadline = spentToday <= safeDailyLimit
-            ? $"You can safely spend {safeDailyLimit:N2} today"
-            : "Slow down today's discretionary spend";
-        var guidanceTip = spentToday <= safeDailyLimit
-            ? $"You've spent ₱{spentToday:N0} today out of your ₱{safeDailyLimit:N0} daily safe allowance. Packing snacks tomorrow keeps your weekend buffer intact."
-            : $"Today's spend (₱{spentToday:N0}) exceeded your ₱{safeDailyLimit:N0} daily safe target. Stick to essentials for the next {daysLeftInWeek} day(s).";
+        var (budgetTone, budgetStatus) = FinanceGuidanceCalculator.EvaluateBudgetStatus(monthlyExpenses, _monthlyBudgetLimit);
 
-        var budgetPercent = _monthlyBudgetLimit > 0 ? (int)Math.Round((monthlyExpenses / _monthlyBudgetLimit) * 100m) : 0;
-        var budgetTone = budgetPercent >= 100 ? "danger" : (budgetPercent >= 80 ? "warning" : "success");
-        var budgetStatus = budgetPercent >= 100 ? "Over Budget" : (budgetPercent >= 80 ? "Approaching Limit" : "On Track");
-
-        // Breakdown by category
+        // Breakdown by category (strictly from actual transactions)
         var expenseTotal = Math.Max(1m, monthlyExpenses);
-        var palette = new[] { "#456882", "#604536", "#9BB4C8", "#B68D6A", "#3A7D6B", "#C57B57" };
+        var palette = new[] { "#456882", "#604536", "#9BB4C8", "#B68D6A", "#4D9470", "#D6A04B" };
         var breakdown = monthlyTxs
             .Where(t => t.Type == "expense")
             .GroupBy(t => t.Category)
@@ -130,17 +137,19 @@ public class MockFinanceService : IMockFinanceService
             .OrderByDescending(x => x.Amount)
             .ToList();
 
-        // Monthly Income vs Expenses series (last 5 months + current month)
-        var cashFlowSeries = new List<MonthlyCashFlowPoint>
-        {
-            new() { MonthLabel = today.AddMonths(-4).ToString("MMM"), Income = 9200m, Expenses = 6850m },
-            new() { MonthLabel = today.AddMonths(-3).ToString("MMM"), Income = 10400m, Expenses = 7400m },
-            new() { MonthLabel = today.AddMonths(-2).ToString("MMM"), Income = 9800m, Expenses = 7120m },
-            new() { MonthLabel = today.AddMonths(-1).ToString("MMM"), Income = 11000m, Expenses = 6900m },
-            new() { MonthLabel = today.ToString("MMM"), Income = monthlyIncome, Expenses = monthlyExpenses }
-        };
+        // Monthly Income vs Expenses derived strictly from actual transactions (no fabricated history)
+        var cashFlowSeries = _transactions
+            .GroupBy(t => new { t.Date.Year, t.Date.Month })
+            .OrderBy(g => g.Key.Year).ThenBy(g => g.Key.Month)
+            .Select(g => new MonthlyCashFlowPoint
+            {
+                MonthLabel = new DateTime(g.Key.Year, g.Key.Month, 1).ToString("MMM yyyy"),
+                Income = g.Where(t => t.Type == "income").Sum(t => t.Amount),
+                Expenses = g.Where(t => t.Type == "expense").Sum(t => t.Amount)
+            })
+            .ToList();
 
-        // Daily Spending Trajectory (last 7 days)
+        // Daily Spending Trajectory (last 7 days strictly from actual transactions)
         var trajectory = Enumerable.Range(0, 7)
             .Select(offset =>
             {
@@ -148,11 +157,6 @@ public class MockFinanceService : IMockFinanceService
                 var daySum = _transactions
                     .Where(t => t.Type == "expense" && t.Date.Date == day)
                     .Sum(t => t.Amount);
-                // Provide realistic baseline for days without explicit logs in mock view
-                if (daySum == 0 && offset < 5)
-                {
-                    daySum = new[] { 185m, 260m, 140m, 310m, 165m }[offset];
-                }
                 return new DailySpendingPoint
                 {
                     DayLabel = day.ToString("MMM dd"),
@@ -161,25 +165,21 @@ public class MockFinanceService : IMockFinanceService
             })
             .ToList();
 
+        var ordered = _transactions.OrderByDescending(t => t.Date).ToList();
+
         return new DashboardViewModel
         {
             Student = _student,
             Currency = new CurrencySettingsViewModel { Code = "PHP", Symbol = "₱" },
             WeeklyAllowance = _weeklyAllowance,
             WeeklySpent = weeklyExpenses,
-            DaysLeftInWeek = daysLeftInWeek,
+            DaysLeftInWeek = remainingSchoolDays,
+            SchoolDays = _schoolDays,
             MonthlyIncome = monthlyIncome,
             MonthlyExpenses = monthlyExpenses,
             MonthlyIncomeCount = monthlyIncomeCount,
             MonthlyExpenseCount = monthlyExpenseCount,
-            SpendingGuidance = new SpendingGuidanceViewModel
-            {
-                SafeDailyLimit = safeDailyLimit,
-                SpentToday = spentToday,
-                StatusBadge = guidanceStatus,
-                Headline = guidanceHeadline,
-                TipMessage = guidanceTip
-            },
+            SpendingGuidance = guidance,
             MonthlyBudgetLimit = new MonthlyBudgetLimitViewModel
             {
                 LimitAmount = _monthlyBudgetLimit,
@@ -196,7 +196,8 @@ public class MockFinanceService : IMockFinanceService
                 HealthLabel = monthlyIncome >= monthlyExpenses ? "Healthy Surplus" : "Monthly Deficit"
             },
             DailySpendingTrajectory = trajectory,
-            RecentTransactions = _transactions.OrderByDescending(t => t.Date).Take(5).ToList(),
+            RecentTransactions = ordered.Take(5).ToList(),
+            AllTransactions = ordered,
             NewTransaction = new AddTransactionInputModel { Date = today }
         };
     }
@@ -204,26 +205,12 @@ public class MockFinanceService : IMockFinanceService
     public ModulePreviewViewModel GetModulePreview(string moduleName)
     {
         var dashboard = GetDashboardViewModel();
-        var (title, subtitle, note) = moduleName switch
-        {
-            "WeeklyBudget" => ("Weekly Budget", "Plan your weekly baon split across school days and essentials.", "Phase 2 module preview — interactive weekly envelope controls coming next."),
-            "Transactions" => ("Transactions", "Complete student ledger with search, category filters, and editing.", "Showing current mock ledger entries ready for EF Core persistence."),
-            "BudgetsGoals" => ("Budgets & Goals", "Set category spending limits and student savings milestones.", "Phase 2 module preview — category cap management ready for backend binding."),
-            "Analytics" => ("Analytics", "Deep-dive spending trends, 50/30/20 ratios, and habit insights.", "Phase 2 module preview — extended student financial habit reports."),
-            "Settings" => ("Settings", "Manage student profile, default currency, and alert thresholds.", "Phase 2 module preview — preference & alert settings."),
-            "Login" => ("Log In", "Sign in to sync your BaonWise allowance and budget history.", "Phase 2 authentication preview — ASP.NET Core Identity ready."),
-            "Register" => ("Create Account", "Set up your student BaonWise profile and weekly baon goal.", "Phase 2 registration preview — ASP.NET Core Identity ready."),
-            _ => ("BaonWise", "Spend wisely. Make every peso count.", string.Empty)
-        };
-
         return new ModulePreviewViewModel
         {
             Student = _student,
-            PageTitle = title,
-            BreadcrumbLabel = title,
-            Subtitle = subtitle,
-            PhaseNote = note,
-            Transactions = _transactions.OrderByDescending(t => t.Date).ToList(),
+            PageTitle = moduleName,
+            BreadcrumbLabel = moduleName,
+            Transactions = dashboard.AllTransactions,
             WeeklyAllowance = dashboard.WeeklyAllowance,
             WeeklyRemaining = dashboard.WeeklyRemainingBalance,
             MonthlyBudgetLimit = dashboard.MonthlyBudgetLimit.LimitAmount,
