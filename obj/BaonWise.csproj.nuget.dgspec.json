@@ -1,25 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "/Users/jamiladelapena/Documents/BaonWise/BaonWise.csproj": {}
+    "C:\\Users\\nard\\Documents\\Baon-Wise\\BaonWise.csproj": {}
   },
   "projects": {
-    "/Users/jamiladelapena/Documents/BaonWise/BaonWise.csproj": {
+    "C:\\Users\\nard\\Documents\\Baon-Wise\\BaonWise.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/jamiladelapena/Documents/BaonWise/BaonWise.csproj",
+        "projectUniqueName": "C:\\Users\\nard\\Documents\\Baon-Wise\\BaonWise.csproj",
         "projectName": "BaonWise",
-        "projectPath": "/Users/jamiladelapena/Documents/BaonWise/BaonWise.csproj",
-        "packagesPath": "/Users/jamiladelapena/.nuget/packages/",
-        "outputPath": "/Users/jamiladelapena/Documents/BaonWise/obj/",
+        "projectPath": "C:\\Users\\nard\\Documents\\Baon-Wise\\BaonWise.csproj",
+        "packagesPath": "C:\\Users\\nard\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\nard\\Documents\\Baon-Wise\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "/Users/jamiladelapena/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\nard\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net10.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -45,6 +51,22 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[10.0.*, )"
+            },
+            "Microsoft.EntityFrameworkCore.Design": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.0.*, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[10.0.*, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -64,7 +86,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/10.0.404/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
