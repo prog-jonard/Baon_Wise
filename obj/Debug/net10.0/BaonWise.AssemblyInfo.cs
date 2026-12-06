@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BaonWise")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+26858e6cfdd3a3ee6dd6eecba89dfaaa7353a60d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+baadd15e4fefff886744e57c395f6ded9a1fc897")]
 [assembly: System.Reflection.AssemblyProductAttribute("BaonWise")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BaonWise")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
