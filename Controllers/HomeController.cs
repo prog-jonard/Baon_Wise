@@ -8,9 +8,10 @@ namespace BaonWise.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly IMockFinanceService _financeService;
+    // The service that talks to the database (injected by ASP.NET Core, see Program.cs)
+    private readonly IFinanceService _financeService;
 
-    public HomeController(IMockFinanceService financeService)
+    public HomeController(IFinanceService financeService)
     {
         _financeService = financeService;
     }
@@ -32,7 +33,7 @@ public class HomeController : Controller
             return BadRequest(new { success = false, message = "Please complete all required fields." });
         }
 
-        var created = _financeService.AddMockTransaction(input);
+        var created = _financeService.AddTransaction(input);
         var updatedDashboard = _financeService.GetDashboardViewModel();
         return Ok(new
         {
